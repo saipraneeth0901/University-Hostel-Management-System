@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Room</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>University Hostel Management System</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/students">Students</a>
+      <a href="/rooms">Rooms</a>
+      <a href="/allocations">Allocations</a>
+      <a href="/payments">Payments</a>
+    </nav>
+  </header>
+  
+  <main>
+    <h2>Add New Room</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    
+    <form method="POST">
+      <div class="form-group">
+        <label for="room_number">Room Number:</label>
+        <input type="text" id="room_number" name="room_number" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="capacity">Capacity:</label>
+        <select id="capacity" name="capacity" required>
+          <option value="">Select Capacity</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+        </select>
+      </div>
+      
+      <button type="submit" class="btn">Add Room</button>
+      <a href="/rooms" class="btn btn-secondary">Cancel</a>
+    </form>
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 University Hostel Management System</p>
+  </footer>
+</body>
+</html>

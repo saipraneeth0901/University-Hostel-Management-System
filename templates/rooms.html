@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Rooms - University Hostel Management{% endblock %}
+
+{% block content %}
+<h2>Room Details</h2>
+
+<div class="actions">
+  <a href="/rooms/add" class="btn">Add Room</a>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Room No</th>
+      <th>Capacity</th>
+      <th>Occupancy</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rooms %}
+    <tr>
+      <td>{{ r.room_id }}</td>
+      <td>{{ r.room_number }}</td>
+      <td>{{ r.capacity }}</td>
+      <td>{{ r.current_occupancy }}</td>
+      <td>
+        {% if r.status == 'Available' %}
+          <span class="status available">Available</span>
+        {% else %}
+          <span class="status full">Full</span>
+        {% endif %}
+      </td>
+      <td>
+        <!-- Add edit/delete actions here -->
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

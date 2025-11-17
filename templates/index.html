@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Home - University Hostel Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="home-page">
+  <header>
+    <h1>University Hostel Management System</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/students">Students</a>
+      <a href="/rooms">Rooms</a>
+      <a href="/allocations">Allocations</a>
+      <a href="/payments">Payments</a>
+    </nav>
+  </header>
+  
+  <main>
+    <h2>Welcome to the Hostel Management System</h2>
+    <p>Use the navigation menu above to manage students, rooms, allocations, and payments.</p>
+
+    <div class="dashboard">
+      <div class="card">
+        <h3>Students</h3>
+        <p>Manage student information and profiles</p>
+        <a href="/students" class="btn">View Students</a>
+      </div>
+      
+      <div class="card">
+        <h3>Rooms</h3>
+        <p>Manage room details and availability</p>
+        <a href="/rooms" class="btn">View Rooms</a>
+      </div>
+      
+      <div class="card">
+        <h3>Allocations</h3>
+        <p>Manage room assignments for students</p>
+        <a href="/allocations" class="btn">View Allocations</a>
+      </div>
+      
+      <div class="card">
+        <h3>Payments</h3>
+        <p>Track student payment status and view statistics</p>
+        <a href="/payments" class="btn">View Payments</a>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 University Hostel Management System</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{% block title %}University Hostel Management{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>University Hostel Management System</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/students">Students</a>
+      <a href="/rooms">Rooms</a>
+      <a href="/allocations">Allocations</a>
+      <a href="/payments">Payments</a>
+    </nav>
+  </header>
+  
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    
+    {% block content %}{% endblock %}
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 University Hostel Management System</p>
+  </footer>
+</body>
+</html>
